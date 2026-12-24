@@ -1,0 +1,20 @@
+name: Production scripted checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/production.yml']
+permissions: {}
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        path: ['/', '/peer/']
+    steps:
+      - run: |
+          git clone https://github.com/cognizant-ai-labs/agentic-web.git upstream
+          cd upstream
+          git checkout 287d599e180256b79786e30e5a435ef6de88050e
+          node conformance/check_site.mjs https://vowrivet.vercel.app${{ matrix.path }} --scripted-only --chrome /usr/bin/google-chrome
