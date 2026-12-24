@@ -1,6 +1,6 @@
 # VowRivet
 
-[Source on GitHub](https://github.com/nirmitmangal/vowrivet)
+[Public workspace](https://vowrivet.vercel.app/) · [Production scripted checks](https://github.com/nirmitmangal/vowrivet/actions/runs/51615060188) · [Source on GitHub](https://github.com/nirmitmangal/vowrivet)
 
 **Your terms. Set in stone.**
 
@@ -58,7 +58,7 @@ Model settings accept a session-only key for Mozilla Otari and a US or EU region
 
 Network sources target `vowrivet` at the site root and `printdesk` at `/peer/`. Procurement, quote and receipt agents coordinate with the supplier agent. The proposed site actions read supplier state, obtain quotes, place guarded orders and look up order status. Models have no approval authority.
 
-Both networks passed the local scripted checker with upstream revision 287d599e180256b79786e30e5a435ef6de88050e. Live P2 and public verification remain pending.
+Both networks passed the local scripted checker with upstream revision 287d599e180256b79786e30e5a435ef6de88050e. Both public networks passed scripted conformance. Live P2 verification remains pending.
 
 ### Configuration
 
