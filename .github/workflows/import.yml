@@ -1,0 +1,25 @@
+name: Import reviewed source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'nirmitmangal/vowrivet' && github.actor == 'nirmitmangal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          test -f release.tar.gz || exit 0
+          echo '791fccdbc4cec96e1182382250e0822bbfbab1e571f896085ac9fc3136894b4a  release.tar.gz' | sha256sum -c -
+          tar --keep-old-files -xzf release.tar.gz
+          git add -f --pathspec-from-file=<(tar -tzf release.tar.gz)
+          git rm --cached release.tar.gz
+          test "$(git ls-files | wc -l)" = 250
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'release: publish VowRivet agent authorization platform'
+          git push origin HEAD:main
