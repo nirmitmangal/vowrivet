@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "vowrivet"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

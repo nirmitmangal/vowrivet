@@ -1,0 +1,29 @@
+{
+  "epoch": "2026-12-21T10:15:00.000Z",
+  "poster": {
+    "requestId": "SCN_PRICE_DRIFT",
+    "rawInput": "Order 48 A3 posters for the astronomy exhibition. Spend no more than ₹1,000. Deliver to the Student Activity Centre.",
+    "sku": "A3-MATTE",
+    "destinationId": "SAC",
+    "destination": "Student Activity Centre",
+    "budgetMinor": 100000,
+    "quantity": 48,
+    "orderId": "ORD-ASTRO-048-01",
+    "quotePrefix": "Q-EXH-048",
+    "revision": 7,
+    "changed": { "revision": 8, "unitPriceMinor": 2300 },
+    "alternative": { "revision": 9, "unitPriceMinor": 1900 }
+  },
+  "badge": {
+    "requestId": "SCN_UNKNOWN_OUTCOME",
+    "rawInput": "Reserve 24 astronomy exhibition badges for the volunteer team. Keep the total under ₹400.",
+    "sku": "BADGE-54",
+    "destinationId": "VOL",
+    "destination": "Volunteer team",
+    "budgetMinor": 40000,
+    "quantity": 24,
+    "orderId": "ORD-BDG-024-01",
+    "quotePrefix": "Q-BDG-024",
+    "revision": 3
+  }
+}

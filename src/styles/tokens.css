@@ -1,0 +1,11 @@
+:root {
+  --paper: #f6f5f0;
+  --ink: #151a19;
+  --graphite: #515955;
+  --forest: #145d46;
+  --oxide: #a33128;
+  --ochre: #805309;
+  --rule: #d7dad3;
+  --surface: #fff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

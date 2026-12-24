@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "vowrivet",
+      "front_man": "procurement_agent",
+      "aliases": [
+        "vowrivet",
+        "procurement_agent"
+      ],
+      "url": "vowrivet"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

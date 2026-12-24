@@ -1,0 +1,77 @@
+{
+  "brand": "VowRivet",
+  "networks": [
+    {
+      "name": "vowrivet",
+      "front_man": "procurement_agent",
+      "hocon": "./vowrivet.network.json",
+      "description": "Prepare a synthetic print order for human review.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Quote 48 A3 matte posters for the Student Activity Centre under INR 1000.",
+        "Check the status of my approved synthetic order."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "http://localhost:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "vowrivet",
+    "front_man": "procurement_agent",
+    "available": false,
+    "reason": "Static browser demonstration."
+  },
+  "theme": {
+    "primary": "#145D46"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "vowrivet",
+        "front_man": "procurement_agent",
+        "aliases": [
+          "vowrivet",
+          "procurement_agent"
+        ],
+        "url": "vowrivet"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_supplier_state",
+      "get_print_quote",
+      "place_print_order",
+      "get_order_status"
+    ]
+  }
+}

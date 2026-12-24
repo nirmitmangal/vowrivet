@@ -1,0 +1,15 @@
+.env*
+.git
+.vercel
+node_modules
+dist
+vendor
+networks/generated-*
+fixtures/recorded
+reports/screenshots
+reports/conformance
+test-results*
+*.zip
+*.log
+*.pem
+*.key

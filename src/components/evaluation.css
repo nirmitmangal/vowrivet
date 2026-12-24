@@ -1,0 +1,37 @@
+.evaluation table {
+  margin: 24px 0 32px;
+}
+.evaluation th:first-child {
+  width: 37%;
+  padding-left: 0;
+}
+.evaluation .track {
+  margin-top: 6px;
+  height: 6px;
+}
+.evaluation td span {
+  white-space: nowrap;
+}
+.evaluation td:last-child {
+  padding-right: 0;
+}
+.evaluation th {
+  color: var(--ink);
+}
+.evaluation small {
+  display: block;
+  margin-top: 8px;
+}
+@container (max-width:620px) {
+  .evaluation td,
+  .evaluation th {
+    font-size: 14px;
+    padding-inline: 4px;
+  }
+  .evaluation td {
+    font-size: 13px;
+  }
+  .evaluation th:first-child {
+    width: 39%;
+  }
+}

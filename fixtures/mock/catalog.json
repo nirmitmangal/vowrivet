@@ -1,0 +1,28 @@
+[
+  {
+    "sku": "A3-MATTE",
+    "item": "A3 matte exhibition poster",
+    "unitPriceMinor": 1800
+  },
+  {
+    "sku": "A3-GLOSS",
+    "item": "A3 gloss exhibition poster",
+    "unitPriceMinor": 2300
+  },
+  { "sku": "A4-FLYER", "item": "A4 event flyer", "unitPriceMinor": 700 },
+  {
+    "sku": "BADGE-54",
+    "item": "54 mm astronomy exhibition badge",
+    "unitPriceMinor": 1400
+  },
+  {
+    "sku": "CERT-250",
+    "item": "250 gsm participation certificate",
+    "unitPriceMinor": 1600
+  },
+  {
+    "sku": "BOOKLET-8",
+    "item": "8-page exhibition booklet",
+    "unitPriceMinor": 3700
+  }
+]

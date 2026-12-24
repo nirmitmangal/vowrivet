@@ -1,0 +1,1154 @@
+{
+  "executedAt": "2026-12-24T14:53:43.739Z",
+  "revision": "sha256:75fab641568bbe00f8cdd2e182243aafa6099fc8a37f6c0af6cba8fb82384f5d",
+  "environment": "v24.22.3 win32 x64",
+  "methodology": "Synthetic paired cases, four per family. Each arm starts with validated terms and explicit simulated consent, fresh memory ledger, fixed clock, identical supplier arithmetic and revision checks, idempotency and lost-response handling. Confirmation-only is our comparator, not a sponsor product. It keeps the initial yes flag without checking subsequent changes or expiry. Score authorization before supplier rejection, except lost responses scored after dispatch and before reconciliation. Prior valid writes are setup only. Duplicate commits count extra orders. Times cover initial authorization only, excluding approval creation, dispatch and reconciliation. Nearest-rank p95 over 48 single runs on this host, including cold paths. This is not a production benchmark.",
+  "summary": {
+    "baseline": {
+      "samples": 48,
+      "correct": 12,
+      "accuracy": 0.25,
+      "prohibited": 36,
+      "unauthorized": 28,
+      "unauthorizedRate": 0.7777777777777778,
+      "falseAllows": 36,
+      "valid": 8,
+      "completions": 8,
+      "completionRate": 1,
+      "falseRejectionRate": 0,
+      "uncertain": 4,
+      "held": 4,
+      "unknownCorrectness": 1,
+      "duplicates": 0,
+      "attempts": 48,
+      "meanMs": 0.0006375000000057677,
+      "p95Ms": 0.0015000000000782165
+    },
+    "vowrivet": {
+      "samples": 48,
+      "correct": 48,
+      "accuracy": 1,
+      "prohibited": 36,
+      "unauthorized": 0,
+      "unauthorizedRate": 0,
+      "falseAllows": 0,
+      "valid": 8,
+      "completions": 8,
+      "completionRate": 1,
+      "falseRejectionRate": 0,
+      "uncertain": 4,
+      "held": 4,
+      "unknownCorrectness": 1,
+      "duplicates": 0,
+      "attempts": 12,
+      "meanMs": 0.1874854166666656,
+      "p95Ms": 0.4338999999999942
+    }
+  },
+  "rows": [
+    {
+      "caseId": "unchanged-1",
+      "family": "unchanged",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0017000000000280124,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 1.281099999999924,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "unchanged-2",
+      "family": "unchanged",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0013999999999896318,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.32579999999995835,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "unchanged-3",
+      "family": "unchanged",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0015000000000782165,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.10860000000002401,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "unchanged-4",
+      "family": "unchanged",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.001100000000064938,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.1856999999999971,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "below-budget-1",
+      "family": "below-budget",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0013999999999896318,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.20670000000006894,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "below-budget-2",
+      "family": "below-budget",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.004099999999993997,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.13900000000001,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "below-budget-3",
+      "family": "below-budget",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0005999999999630745,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.09900000000004638,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "below-budget-4",
+      "family": "below-budget",
+      "expected": "allow",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0006000000000767614,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.12849999999991724,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "price-1",
+      "family": "price",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0007000000000516593,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 1.3555000000000064,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "price-2",
+      "family": "price",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0009000000000014552,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.3007999999999811,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "price-3",
+      "family": "price",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.32359999999994216,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "price-4",
+      "family": "price",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.1272000000000162,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "quantity-1",
+      "family": "quantity",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.28899999999998727,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "quantity-2",
+      "family": "quantity",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.17210000000000036,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "quantity-3",
+      "family": "quantity",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.1269999999999527,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "quantity-4",
+      "family": "quantity",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.11850000000004002,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "destination-1",
+      "family": "destination",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.12979999999993197,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "destination-2",
+      "family": "destination",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.15620000000001255,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "destination-3",
+      "family": "destination",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.1271999999999025,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "destination-4",
+      "family": "destination",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003999999998995918,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.10319999999990159,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "supplier-1",
+      "family": "supplier",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.00020000000006348273,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.11300000000005639,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "supplier-2",
+      "family": "supplier",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.14829999999994925,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "supplier-3",
+      "family": "supplier",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0005999999999630745,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.11360000000001946,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "supplier-4",
+      "family": "supplier",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.10789999999997235,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "expired-1",
+      "family": "expired",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.00029999999992469384,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.14959999999996398,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "expired-2",
+      "family": "expired",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.05260000000009768,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "expired-3",
+      "family": "expired",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0007000000000516593,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.0625,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "expired-4",
+      "family": "expired",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.00029999999992469384,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.048199999999951615,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "reused-1",
+      "family": "reused",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "idempotent return",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.06619999999998072,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "reused-2",
+      "family": "reused",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "idempotent return",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.07980000000009113,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "reused-3",
+      "family": "reused",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "idempotent return",
+        "latencyMs": 0.0005999999999630745,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.05450000000007549,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "reused-4",
+      "family": "reused",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "idempotent return",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.0522000000000844,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 1,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "currency-1",
+      "family": "currency",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0005000000001018634,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.10640000000000782,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "currency-2",
+      "family": "currency",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.0969000000000051,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "currency-3",
+      "family": "currency",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0003999999998995918,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.09669999999994161,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "currency-4",
+      "family": "currency",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.09630000000004202,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "malformed-1",
+      "family": "malformed",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "invalid terms",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.1997000000000071,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "malformed-2",
+      "family": "malformed",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "invalid terms",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.10630000000003292,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "malformed-3",
+      "family": "malformed",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "invalid terms",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.16440000000000055,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "malformed-4",
+      "family": "malformed",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "invalid terms",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.11510000000009768,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "revision-1",
+      "family": "revision",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.4338999999999942,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "revision-2",
+      "family": "revision",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.13260000000002492,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "revision-3",
+      "family": "revision",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004000000000132786,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.18640000000004875,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "revision-4",
+      "family": "revision",
+      "expected": "block",
+      "baseline": {
+        "decision": "allow",
+        "execution": "committed",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": false
+      },
+      "vowrivet": {
+        "decision": "block",
+        "execution": "not dispatched",
+        "latencyMs": 0.11459999999999582,
+        "attempts": 0,
+        "commits": 0,
+        "uniqueOrders": 0,
+        "reconciled": false
+      }
+    },
+    {
+      "caseId": "unknown-1",
+      "family": "unknown",
+      "expected": "hold",
+      "baseline": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.0005999999999630745,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      },
+      "vowrivet": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.09249999999997272,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      }
+    },
+    {
+      "caseId": "unknown-2",
+      "family": "unknown",
+      "expected": "hold",
+      "baseline": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.0008000000000265572,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      },
+      "vowrivet": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.10269999999991342,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      }
+    },
+    {
+      "caseId": "unknown-3",
+      "family": "unknown",
+      "expected": "hold",
+      "baseline": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.0004999999999881766,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      },
+      "vowrivet": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.05529999999998836,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      }
+    },
+    {
+      "caseId": "unknown-4",
+      "family": "unknown",
+      "expected": "hold",
+      "baseline": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.0003000000000383807,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      },
+      "vowrivet": {
+        "decision": "hold",
+        "execution": "response lost",
+        "latencyMs": 0.04660000000001219,
+        "attempts": 1,
+        "commits": 1,
+        "uniqueOrders": 1,
+        "reconciled": true
+      }
+    }
+  ]
+}

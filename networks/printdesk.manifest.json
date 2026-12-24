@@ -1,0 +1,72 @@
+{
+  "brand": "PrintDesk",
+  "networks": [
+    {
+      "name": "printdesk",
+      "front_man": "printdesk_agent",
+      "hocon": "./printdesk.network.json",
+      "description": "Read synthetic PrintDesk catalogue and quote terms.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Quote 24 BADGE-54 for the volunteer team."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "printdesk",
+    "front_man": "printdesk_agent",
+    "available": false,
+    "reason": "Static browser demonstration."
+  },
+  "theme": {
+    "primary": "#145D46"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "printdesk",
+        "front_man": "printdesk_agent",
+        "aliases": [
+          "printdesk",
+          "printdesk_agent"
+        ],
+        "url": "printdesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_supplier_state",
+      "get_print_quote"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "printdesk",
+      "front_man": "printdesk_agent",
+      "aliases": [
+        "printdesk",
+        "printdesk_agent"
+      ],
+      "url": "printdesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

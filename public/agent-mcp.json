@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "vowrivet",
+  "front_man": "procurement_agent",
+  "available": false,
+  "reason": "Static browser demonstration."
+}

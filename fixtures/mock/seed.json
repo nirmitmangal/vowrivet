@@ -1,0 +1,9 @@
+{
+  "requestId": "SCN_PRICE_DRIFT",
+  "rawInput": "Order 48 A3 posters for the astronomy exhibition. Spend no more than ₹1,000. Deliver to the Student Activity Centre.",
+  "sku": "A3",
+  "quantity": 48,
+  "currency": "INR",
+  "budgetMinor": 100000,
+  "destinationId": "SAC"
+}

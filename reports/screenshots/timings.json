@@ -1,0 +1,34 @@
+{
+  "completedAt": "2026-12-24T14:56:26.785Z",
+  "method": "Chromium, four parallel viewports, MOCK supplier, local authorization. Milliseconds after reset from first scenario action through expanded receipt, reconciled order or rendered browser result. Includes automation and intermediate screenshot overhead. The 1920 run includes Pitch Mode and trace inspection.",
+  "timings": [
+    {
+      "viewport": "1440x900",
+      "blockedMs": 10520,
+      "SCN_PRICE_DRIFT": 21174,
+      "SCN_UNKNOWN_OUTCOME": 8477,
+      "SCN_POLICY_BENCHMARK": 2794
+    },
+    {
+      "viewport": "1920x1080",
+      "blockedMs": 10134,
+      "SCN_PRICE_DRIFT": 21613,
+      "SCN_UNKNOWN_OUTCOME": 8989,
+      "SCN_POLICY_BENCHMARK": 3834
+    },
+    {
+      "viewport": "1024x768",
+      "blockedMs": 10521,
+      "SCN_PRICE_DRIFT": 21709,
+      "SCN_UNKNOWN_OUTCOME": 9017,
+      "SCN_POLICY_BENCHMARK": 3295
+    },
+    {
+      "viewport": "390x844",
+      "blockedMs": 10215,
+      "SCN_PRICE_DRIFT": 19599,
+      "SCN_UNKNOWN_OUTCOME": 6297,
+      "SCN_POLICY_BENCHMARK": 2798
+    }
+  ]
+}
