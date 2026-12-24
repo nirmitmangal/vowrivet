@@ -1,6 +1,6 @@
 # Project name
 
-[Source on GitHub](https://github.com/nirmitmangal/vowrivet)
+[Public workspace](https://vowrivet.vercel.app/) · [Production scripted checks](https://github.com/nirmitmangal/vowrivet/actions/runs/51615060188) · [Source on GitHub](https://github.com/nirmitmangal/vowrivet)
 
 VowRivet
 
@@ -22,7 +22,7 @@ The supplier is synthetic. The authorization check and local database write are 
 
 A planner proposes a structured request. The user reviews a quote, then a local TypeScript library creates a single-use, 90-second approval. It hashes the approved terms and keeps trusted state outside model output. The supplier adapter checks the current terms and records the order in one IndexedDB transaction.
 
-The free path uses a deterministic planner. The project includes an Otari proposal adapter and network sources for VowRivet and PrintDesk. Both networks passed local scripted checks. Live inference and public conformance remain pending.
+The free path uses a deterministic planner. The project includes an Otari proposal adapter and network sources for VowRivet and PrintDesk. Both networks passed local scripted checks. Both public networks passed scripted conformance. Live P2 verification remains pending.
 
 ## Challenges we ran into
 
