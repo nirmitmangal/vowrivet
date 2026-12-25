@@ -1,3 +1,4 @@
+import { workflowOrigin } from "../runtime/workflow-origin";
 import { Budget } from "../runtime/budget";
 import { create } from "zustand";
 import { z } from "zod";
@@ -16,6 +17,7 @@ import { openWorkflow, type WorkflowSession } from "../services/workflow";
 import { validateProposal, type Proposal } from "../services/sanitizer";
 import { planner, planRequest } from "../services/planner";
 import type { Result } from "../services/recorder";
+import type { Inference } from "../runtime/quote-evidence";
 import fixtures from "../../fixtures/mock/scenarios.json";
 
 export { examples, type Quote, type Scenario };
@@ -24,6 +26,8 @@ const Event = TraceEvent.extend({
     agent: z.enum(agents),
     network: z.enum(networks),
     source: z.string(),
+    provider: z.literal("OpenRouter").optional(),
+    model: z.string().max(145).optional(),
     quoteId: z.string().optional(),
     quoteRevision: z.number().optional(),
     totalMinor: z.number().optional(),
@@ -70,7 +74,9 @@ type Workflow = View & {
   propose: (
     proposal: Proposal,
     signal: AbortSignal,
+    inference?: Inference,
   ) => Promise<WorkflowSession>;
+  quoteReturned: (session: WorkflowSession, ms: number) => void;
   setInput: (s: string) => void;
   load: (s: Scenario) => void;
   submit: () => void;
@@ -151,8 +157,10 @@ export const useWorkflow = create<Workflow>((set, get) => {
     toolId: string | null = null,
     latencyMs = 0,
     meta?: Result["meta"],
+    origin?: Trace["provenance"],
   ) {
     signal.throwIfAborted();
+    const local = workflowOrigin(event, toolId, origin === "browser-tool");
     const agent =
       event === "receipt.issued"
         ? "receipt_agent"
@@ -172,17 +180,13 @@ export const useWorkflow = create<Workflow>((set, get) => {
             "recorded-replay": "Recorded proposal",
           } as const
         )[meta.provenance]
-      : agent === "printdesk_agent"
-        ? "PrintDesk IndexedDB"
-        : agent === "quote_agent"
-          ? "Synthetic catalog"
-          : "Local engine";
+      : local.source;
     const entry = Event.parse({
       event,
       sequence: get().events.length + 1,
       toolId,
       latencyMs,
-      provenance: "simulated-mock",
+      provenance: origin ?? local.provenance,
       capturedAt: new Date().toISOString(),
       ...meta,
       requestId,
@@ -211,6 +215,7 @@ export const useWorkflow = create<Workflow>((set, get) => {
     signal: AbortSignal,
     replacement = false,
     proposal?: Proposal,
+    inference?: Inference,
   ) {
     const scenario = get().scenario;
     log(signal, "request.started", {
@@ -221,22 +226,18 @@ export const useWorkflow = create<Workflow>((set, get) => {
       message: "Reading the supplier's catalog",
     });
     if (!replacement) {
-      let plan: Result;
+      let plan: Result | undefined;
+      let terms: Proposal;
+      const validationStart = performance.now();
       const budget = new Budget();
       try {
         if (proposal) {
           budget.agent(1);
-          plan = {
-            data: validateProposal(scenario, proposal),
-            meta: {
-              provenance: "simulated-mock",
-              requestId,
-              toolId: read,
-              capturedAt: new Date().toISOString(),
-              latencyMs: 0,
-            },
-          };
-        } else plan = await planRequest(scenario, signal, budget);
+          terms = validateProposal(scenario, proposal);
+        } else {
+          plan = await planRequest(scenario, signal, budget);
+          terms = plan.data;
+        }
       } catch (e) {
         if (signal.aborted) return;
         const reason = e instanceof Error ? e.message : "";
@@ -254,7 +255,21 @@ export const useWorkflow = create<Workflow>((set, get) => {
         });
         return;
       }
-      log(
+      if (proposal && inference) {
+        log(signal, "agent.delta", {}, {
+          source: "Browser runtime model response",
+          provider: inference.provider,
+          model: inference.model,
+        }, read, inference.latencyMs, {
+          provenance: "live", requestId, toolId: read,
+          capturedAt: inference.capturedAt, latencyMs: inference.latencyMs,
+        });
+      }
+      if (proposal) {
+        log(signal, "tool.requested", { replayOnly: false },
+          { source: "Browser action validated against synthetic terms" },
+          read, elapsed(validationStart), undefined, "browser-tool");
+      } else if (plan) log(
         signal,
         plan.meta.provenance === "recorded-replay"
           ? "fallback.activated"
@@ -264,12 +279,12 @@ export const useWorkflow = create<Workflow>((set, get) => {
             plan.meta.provenance === "recorded-replay" ||
             plan.meta.provenance === "derived-estimate",
         },
-        proposal ? { source: "Browser agent proposal · synthetic terms" } : {},
+        {},
         null,
         0,
         plan.meta,
       );
-      const desk = await openWorkflow(scenario, plan.data, signal, budget);
+      const desk = await openWorkflow(scenario, terms, signal, budget);
       signal.throwIfAborted();
       current = desk;
     }
@@ -461,7 +476,13 @@ export const useWorkflow = create<Workflow>((set, get) => {
   return {
     ...draft("poster"),
     generation: 0,
-    async propose(input, owner) {
+    quoteReturned(session, ms) {
+      if (current === session && !controller.signal.aborted)
+        log(controller.signal, "tool.completed", {},
+          { source: "Browser action returned workspace quote" },
+          read, ms, undefined, "browser-tool");
+    },
+    async propose(input, owner, inference) {
       owner.throwIfAborted();
       const scenario = input.sku === "BADGE-54" ? "badge" : "poster";
       const proposal = validateProposal(scenario, input);
@@ -482,7 +503,7 @@ export const useWorkflow = create<Workflow>((set, get) => {
       owner.addEventListener("abort", cancel, { once: true });
       try {
         set({ scenario, input: examples[scenario] });
-        await fetchQuote(signal, false, proposal);
+        await fetchQuote(signal, false, proposal, inference);
         owner.throwIfAborted();
         signal.throwIfAborted();
         if (!current || get().phase !== "quote") throw Error("UNAVAILABLE");

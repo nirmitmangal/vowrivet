@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-24T14:53:43.739Z",
+  "executedAt": "2026-12-25T13:16:06.512Z",
   "revision": "sha256:75fab641568bbe00f8cdd2e182243aafa6099fc8a37f6c0af6cba8fb82384f5d",
   "environment": "v24.22.3 win32 x64",
   "methodology": "Synthetic paired cases, four per family. Each arm starts with validated terms and explicit simulated consent, fresh memory ledger, fixed clock, identical supplier arithmetic and revision checks, idempotency and lost-response handling. Confirmation-only is our comparator, not a sponsor product. It keeps the initial yes flag without checking subsequent changes or expiry. Score authorization before supplier rejection, except lost responses scored after dispatch and before reconciliation. Prior valid writes are setup only. Duplicate commits count extra orders. Times cover initial authorization only, excluding approval creation, dispatch and reconciliation. Nearest-rank p95 over 48 single runs on this host, including cold paths. This is not a production benchmark.",
@@ -21,8 +21,8 @@
       "unknownCorrectness": 1,
       "duplicates": 0,
       "attempts": 48,
-      "meanMs": 0.0006375000000057677,
-      "p95Ms": 0.0015000000000782165
+      "meanMs": 0.002533333333360588,
+      "p95Ms": 0.0052999999998064595
     },
     "vowrivet": {
       "samples": 48,
@@ -41,8 +41,8 @@
       "unknownCorrectness": 1,
       "duplicates": 0,
       "attempts": 12,
-      "meanMs": 0.1874854166666656,
-      "p95Ms": 0.4338999999999942
+      "meanMs": 0.8988500000000007,
+      "p95Ms": 5.12920000000031
     }
   },
   "rows": [
@@ -53,7 +53,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0017000000000280124,
+        "latencyMs": 0.01919999999972788,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -62,7 +62,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 1.281099999999924,
+        "latencyMs": 5.12920000000031,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -76,7 +76,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0013999999999896318,
+        "latencyMs": 0.0052999999998064595,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -85,7 +85,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.32579999999995835,
+        "latencyMs": 0.8591999999998734,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -99,7 +99,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0015000000000782165,
+        "latencyMs": 0.006199999999807915,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -108,7 +108,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.10860000000002401,
+        "latencyMs": 0.7130999999999403,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -122,7 +122,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.001100000000064938,
+        "latencyMs": 0.005000000000109139,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -131,7 +131,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.1856999999999971,
+        "latencyMs": 6.935500000000502,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -145,7 +145,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0013999999999896318,
+        "latencyMs": 0.004399999999805004,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -154,7 +154,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.20670000000006894,
+        "latencyMs": 1.4528999999993175,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -168,7 +168,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.004099999999993997,
+        "latencyMs": 0.004800000000614091,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -177,7 +177,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.13900000000001,
+        "latencyMs": 0.46450000000004366,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -191,7 +191,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0005999999999630745,
+        "latencyMs": 0.0027000000000043656,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -200,7 +200,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.09900000000004638,
+        "latencyMs": 0.44030000000020664,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -214,7 +214,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0006000000000767614,
+        "latencyMs": 0.002500000000509317,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -223,7 +223,7 @@
       "vowrivet": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.12849999999991724,
+        "latencyMs": 0.42849999999998545,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -237,7 +237,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0007000000000516593,
+        "latencyMs": 0.0018000000000029104,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -246,7 +246,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 1.3555000000000064,
+        "latencyMs": 6.321399999999812,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -260,7 +260,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0009000000000014552,
+        "latencyMs": 0.001900000000205182,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -269,7 +269,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.3007999999999811,
+        "latencyMs": 0.883600000000115,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -283,7 +283,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0014999999993960955,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -292,7 +292,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.32359999999994216,
+        "latencyMs": 0.7173000000002503,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -306,7 +306,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0009999999992942321,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -315,7 +315,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.1272000000000162,
+        "latencyMs": 0.7834000000002561,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -329,7 +329,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0016999999998006388,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -338,7 +338,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.28899999999998727,
+        "latencyMs": 1.1307999999999083,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -352,7 +352,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0021000000006097252,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -361,7 +361,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.17210000000000036,
+        "latencyMs": 0.7835000000004584,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -375,7 +375,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.001900000000205182,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -384,7 +384,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.1269999999999527,
+        "latencyMs": 0.46739999999954307,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -398,7 +398,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0016000000005078618,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -407,7 +407,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.11850000000004002,
+        "latencyMs": 0.42439999999987776,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -421,7 +421,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -430,7 +430,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.12979999999993197,
+        "latencyMs": 0.41780000000017026,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -444,7 +444,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.002500000000509317,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -453,7 +453,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.15620000000001255,
+        "latencyMs": 0.8072999999994863,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -467,7 +467,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0016000000005078618,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -476,7 +476,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.1271999999999025,
+        "latencyMs": 0.24800000000050204,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -490,7 +490,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003999999998995918,
+        "latencyMs": 0.0026000000007115887,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -499,7 +499,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.10319999999990159,
+        "latencyMs": 0.3602000000000771,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -513,7 +513,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.00020000000006348273,
+        "latencyMs": 0.0016000000005078618,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -522,7 +522,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.11300000000005639,
+        "latencyMs": 0.40430000000014843,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -536,7 +536,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0014000000001033186,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -545,7 +545,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.14829999999994925,
+        "latencyMs": 1.4747999999999593,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -559,7 +559,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0005999999999630745,
+        "latencyMs": 0.0016000000005078618,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -568,7 +568,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.11360000000001946,
+        "latencyMs": 0.3202000000001135,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -582,7 +582,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0014000000001033186,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -591,7 +591,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.10789999999997235,
+        "latencyMs": 0.37709999999970023,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -605,7 +605,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.00029999999992469384,
+        "latencyMs": 0.001399999999193824,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -614,7 +614,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.14959999999996398,
+        "latencyMs": 0.8383999999996377,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -628,7 +628,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0018999999992956873,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -637,7 +637,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.05260000000009768,
+        "latencyMs": 0.4565999999995256,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -651,7 +651,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0007000000000516593,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -660,7 +660,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.0625,
+        "latencyMs": 0.33359999999993306,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -674,7 +674,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.00029999999992469384,
+        "latencyMs": 0.0016000000005078618,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -683,7 +683,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.048199999999951615,
+        "latencyMs": 0.2007000000003245,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -697,7 +697,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "idempotent return",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 1,
@@ -706,7 +706,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.06619999999998072,
+        "latencyMs": 0.13540000000011787,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 1,
@@ -720,7 +720,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "idempotent return",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.002599999999802094,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 1,
@@ -729,7 +729,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.07980000000009113,
+        "latencyMs": 0.299300000000585,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 1,
@@ -743,7 +743,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "idempotent return",
-        "latencyMs": 0.0005999999999630745,
+        "latencyMs": 0.002800000000206637,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 1,
@@ -752,7 +752,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.05450000000007549,
+        "latencyMs": 0.13339999999971042,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 1,
@@ -766,7 +766,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "idempotent return",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 1,
@@ -775,7 +775,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.0522000000000844,
+        "latencyMs": 0.12070000000039727,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 1,
@@ -789,7 +789,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0005000000001018634,
+        "latencyMs": 0.0014000000001033186,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -798,7 +798,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.10640000000000782,
+        "latencyMs": 0.4074000000000524,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -812,7 +812,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0016999999998006388,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -821,7 +821,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.0969000000000051,
+        "latencyMs": 2.6556000000000495,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -835,7 +835,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0003999999998995918,
+        "latencyMs": 0.0020000000004074536,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -844,7 +844,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.09669999999994161,
+        "latencyMs": 0.40900000000056025,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -858,7 +858,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -867,7 +867,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.09630000000004202,
+        "latencyMs": 0.2757999999994354,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -881,7 +881,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "invalid terms",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0015000000003055902,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 0,
@@ -890,7 +890,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.1997000000000071,
+        "latencyMs": 0.3150000000005093,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -904,7 +904,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "invalid terms",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0015000000003055902,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 0,
@@ -913,7 +913,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.10630000000003292,
+        "latencyMs": 0.4807999999993626,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -927,7 +927,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "invalid terms",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.001299999999901047,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 0,
@@ -936,7 +936,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.16440000000000055,
+        "latencyMs": 0.5447000000003754,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -950,7 +950,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "invalid terms",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0014999999993960955,
         "attempts": 1,
         "commits": 0,
         "uniqueOrders": 0,
@@ -959,7 +959,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.11510000000009768,
+        "latencyMs": 0.3153999999994994,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -973,7 +973,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.002800000000206637,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -982,7 +982,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.4338999999999942,
+        "latencyMs": 0.4039999999995416,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -996,7 +996,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.002599999999802094,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1005,7 +1005,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.13260000000002492,
+        "latencyMs": 0.43409999999948923,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -1019,7 +1019,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004000000000132786,
+        "latencyMs": 0.0015000000003055902,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1028,7 +1028,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.18640000000004875,
+        "latencyMs": 0.3144000000002052,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -1042,7 +1042,7 @@
       "baseline": {
         "decision": "allow",
         "execution": "committed",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0013000000008105417,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1051,7 +1051,7 @@
       "vowrivet": {
         "decision": "block",
         "execution": "not dispatched",
-        "latencyMs": 0.11459999999999582,
+        "latencyMs": 0.28330000000005384,
         "attempts": 0,
         "commits": 0,
         "uniqueOrders": 0,
@@ -1065,7 +1065,7 @@
       "baseline": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.0005999999999630745,
+        "latencyMs": 0.0015999999995983671,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1074,7 +1074,7 @@
       "vowrivet": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.09249999999997272,
+        "latencyMs": 0.32589999999981956,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1088,7 +1088,7 @@
       "baseline": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.0008000000000265572,
+        "latencyMs": 0.002199999999902502,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1097,7 +1097,7 @@
       "vowrivet": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.10269999999991342,
+        "latencyMs": 0.4665999999997439,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1111,7 +1111,7 @@
       "baseline": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.0004999999999881766,
+        "latencyMs": 0.0020999999997002305,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1120,7 +1120,7 @@
       "vowrivet": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.05529999999998836,
+        "latencyMs": 0.30500000000029104,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1134,7 +1134,7 @@
       "baseline": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.0003000000000383807,
+        "latencyMs": 0.0020000000004074536,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,
@@ -1143,7 +1143,7 @@
       "vowrivet": {
         "decision": "hold",
         "execution": "response lost",
-        "latencyMs": 0.04660000000001219,
+        "latencyMs": 0.34500000000025466,
         "attempts": 1,
         "commits": 1,
         "uniqueOrders": 1,

@@ -5,10 +5,12 @@ import { reads } from "./peer";
 import type { createActions } from "./actions";
 import { Budget } from "./budget";
 import { planner } from "../services/planner";
+import type { Inference } from "./quote-evidence";
 
 // Only the boot closure owns this binding. No postMessage, storage or model-supplied capabilities.
 export function workspaceActions(
   owner: AbortSignal,
+  take: () => Inference | undefined = () => undefined,
 ): ReturnType<typeof createActions> {
   const origin = location.origin;
   const generation = useWorkflow.getState().generation;
@@ -42,14 +44,17 @@ export function workspaceActions(
       return budget.read(() => reads.get_supplier_state(input), owner);
     },
     async get_print_quote(input: unknown) {
+      const started = performance.now();
       check();
+      const inference = take();
       const proposal = actions.get_print_quote.parse(input);
       if (offered) throw Error("DUPLICATE_PROPOSAL");
       offered = true;
       try {
-        session = await useWorkflow.getState().propose(proposal, owner);
+        session = await useWorkflow.getState().propose(proposal, owner, inference);
         const result = await desk().external.get_print_quote(proposal);
         check();
+        useWorkflow.getState().quoteReturned(session, performance.now() - started);
         return result;
       } catch (error) {
         if (!session && useWorkflow.getState().phase === "draft")

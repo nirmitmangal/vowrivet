@@ -21,3 +21,6 @@ Example get_print_quote input `{"sku":"A3","quantity":48,"destinationId":"SAC"}`
 
 ## Browser action handoff
 The root get_print_quote creates at most one workspace proposal per binding. The peer exposes catalogue reads only. Root actions are scoped to the top-level secure workspace, current workflow generation and host-owned callback. Input never grants authority. A trusted approval click dispatches through the existing conditional handler. place_print_order can join that matching dispatch once, without starting a write. Reconciliation remains explicit. Unverified agent submissions use synthetic supplier provenance.
+
+## Transaction trace provenance
+Trace events add local for workflow and authorization, indexeddb for acknowledged commits or reconciled orders, and browser-tool for validated quote handoff and return. Supplier quotes remain simulated-mock. An unknown result is never a verified commit. The planner envelope stays unchanged. Browser OpenRouter evidence requires a successful nonmock model response and a matching website quote tool span under the same active agent. Only provider, filtered model name, measured duration and capture time cross from inference telemetry. This is diagnostic evidence only and cannot authorize a write.

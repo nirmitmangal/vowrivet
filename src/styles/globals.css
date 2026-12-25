@@ -961,3 +961,34 @@ body:has(dialog[open]) {
   }
 }
 html { background: var(--paper); }
+
+/* The embedded runtime needs 568px for its two panels and splitter. */
+#agent-app {
+  container-type: inline-size;
+}
+@container (max-width: 590px) {
+  #agent-app .ns-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    height: auto;
+  }
+  #agent-app .ns-header {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  #agent-app .ns-split {
+    display: none;
+  }
+  #agent-app .ns-agents,
+  #agent-app .ns-dev {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: 55vh;
+  }
+  #agent-app .ns-main {
+    min-height: 420px;
+  }
+  #agent-app .ns-chat {
+    overflow-wrap: anywhere;
+  }
+}

@@ -37,3 +37,6 @@ Registered action handoff implemented. Restore registry and upstream access, run
 - Official scripted conformance: PASS for `/` and `/peer/`; P2 real-model request deliberately skipped.
 - Complete `npm run verify`: PASS, including unit, E2E, accessibility, visual, conformance and static checks.
 - Public deployment and live paid inference remain blocked on explicit authorization.
+
+## Pre-submission checks
+Production before patch showed 24 MOCK labels including block (3.9 ms), allow (4.9 ms) and commit (44 ms). Drift produced zero orders, reapproval one, lost response resolved to one. Checked 390x844, 768x1024, 1440x900 and 1920x1080. Embedded mobile overflow reproduced at 568px inside 343px and corrected locally. Build, typecheck, lint, 38 unit, 3 synthetic trace, 9 workspace browser and 2 accessibility tests passed. Secret scan passed. Official revision 287d599e180256b79786e30e5a435ef6de88050e passed file checks but scripted page checks stopped at browser startup. Live P2, independent review and release remain pending. No paid inference.

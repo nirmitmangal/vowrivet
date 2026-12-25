@@ -1,6 +1,6 @@
 # Synthetic authorization evaluation
 
-2026-12-24T14:53:43.739Z · v24.22.3 win32 x64
+2026-12-25T13:16:06.512Z · v24.22.3 win32 x64
 
 Source and fixture revision sha256:75fab641568bbe00f8cdd2e182243aafa6099fc8a37f6c0af6cba8fb82384f5d
 
@@ -8,8 +8,8 @@ Synthetic paired cases, four per family. Each arm starts with validated terms an
 
 |Arm|Correct|Unauthorized commits|False allows|Valid completions|False rejection|Held and reconciled|Duplicates|Mean ms|p95 ms|
 |---|---|---|---|---|---|---|---|---|---|
-|baseline|12/48|28/36|36|8/8|0%|4/4|0|0.000638|0.001500|
-|vowrivet|48/48|0/36|0|8/8|0%|4/4|0|0.187485|0.433900|
+|baseline|12/48|28/36|36|8/8|0%|4/4|0|0.002533|0.005300|
+|vowrivet|48/48|0/36|0|8/8|0%|4/4|0|0.898850|5.129200|
 
 ## baseline
 

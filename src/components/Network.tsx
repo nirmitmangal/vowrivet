@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { workspaceActions } from "../runtime/handoff";
+import { observeQuote, type Inference } from "../runtime/quote-evidence";
 export function Network() {
   const [status, show] = useState("");
   useEffect(() => {
@@ -36,10 +37,13 @@ export function Network() {
           /* @vite-ignore */ new URL("/site-actions.js", location.origin).href
         );
         if (cancelled) return;
+        let take: (() => Inference | undefined) | undefined;
         const binding = await runtime.bootNetwork(
-          workspaceActions(owner.signal),
+          workspaceActions(owner.signal, () => take?.()),
         );
         release = binding.unbind;
+        if (!cancelled && binding.mounted?.trace instanceof EventTarget)
+          take = observeQuote(binding.mounted.trace, owner.signal);
         if (!cancelled)
           show(
             "Agent quotes open here for human review. Synthetic supplier. Model use may incur charges. Approve orders in the workspace.",

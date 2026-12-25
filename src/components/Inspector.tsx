@@ -119,6 +119,9 @@ export function Trace() {
                   {
                     {
                       live: "LIVE",
+                      local: "LOCAL",
+                      indexeddb: "INDEXEDDB",
+                      "browser-tool": "BROWSER TOOL",
                       "recorded-replay": "REPLAY",
                       "simulated-mock": "MOCK",
                       "derived-estimate": "ESTIMATE",

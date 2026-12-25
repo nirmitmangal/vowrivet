@@ -48,6 +48,7 @@ export const SupplierState = z
   })
   .refine((x) => x.quotes.every((q) => q.supplierId === x.supplierId));
 export const TraceEvent = ProvenanceMeta.extend({
+  provenance: Provenance.or(z.enum(["local", "indexeddb", "browser-tool"])),
   event: EventName,
   sequence: amount,
   data: z.json(),

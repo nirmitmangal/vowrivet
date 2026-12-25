@@ -179,13 +179,10 @@ test("drift blocks, fresh approval creates one receipt, measured evaluations agr
   );
   const events = TraceEvent.array().parse(JSON.parse(copied));
   expect(events.some((e) => e.event === "execution.committed")).toBe(false);
-  expect(
-    events.every(
-      (e, i) =>
-        e.provenance === "simulated-mock" &&
-        (i === 0 || events[i - 1]!.sequence < e.sequence),
-    ),
-  ).toBe(true);
+  expect(events.every((e, i) => e.sequence === i + 1)).toBe(true);
+  expect(events.some((e) => e.provenance === "live")).toBe(false);
+  expect(events.find((e) => e.event === "authorization.blocked")?.provenance).toBe("local");
+  expect(events.find((e) => e.event === "quote.changed")?.provenance).toBe("simulated-mock");
   await page.keyboard.press("Escape");
   await nav(page, "Receipts");
   await text(page, "No completed orders yet.");
@@ -199,6 +196,13 @@ test("drift blocks, fresh approval creates one receipt, measured evaluations agr
   await text(page, "Order confirmed");
   await expect(orders).toHaveText("1");
 
+  await click(page, "Inspect execution trace");
+  await click(page, "Copy sanitized trace");
+  await expect.poll(clipboard).toContain("execution.committed");
+  const finalTrace = TraceEvent.array().parse(JSON.parse(await clipboard()));
+  expect(finalTrace.find((e) => e.event === "execution.committed")?.provenance).toBe("indexeddb");
+  expect(finalTrace.find((e) => e.event === "authorization.allowed")?.provenance).toBe("local");
+  await page.keyboard.press("Escape");
   const saved = await ordersInStorage(page);
   expect(saved).toHaveLength(1);
   expect(saved[0]?.transaction).toMatchObject({

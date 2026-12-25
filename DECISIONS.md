@@ -13,3 +13,6 @@ Bind registered callbacks to their own mount and invalidate on reset. Browser te
 
 ## Stage 6 recovery completion
 Pinned upstream SHA `287d599e180256b79786e30e5a435ef6de88050e` was retained and the official network generator passed for VowRivet and PrintDesk. The latest promoted local bundle is `generated-J0n7UO`. Action schemas are normalized to the official runtime subset, both network mounts expose conformance input/send markers, and official scripted page checks pass for `/` and `/peer/`. Full local verification passes. Real-model P2 remains excluded until separately authorized credentials and spend are available. Public deployment remains unexecuted.
+
+## Pre-submission verification
+Keep model, action, synthetic terms, authorization and storage evidence separate. A configured key or a registered tool cannot establish inference. Use a container query for the embedded runtime below 591px. Keep upstream files intact.
