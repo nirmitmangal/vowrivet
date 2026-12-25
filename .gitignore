@@ -28,3 +28,6 @@ test-results-*/
 *.pem
 *.key
 VowRivet-stage6/
+
+.vercel
+.env*
